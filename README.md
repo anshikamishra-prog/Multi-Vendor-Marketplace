@@ -4,7 +4,7 @@ A luxury, editorial multi-vendor marketplace built with React, Node.js, and Mong
 
 ## ✨ Features
 
-- **Luxury Editorial Design:** High-contrast imagery, glassmorphism, and refined typography.
+- **Luxury Editorial Design:** High-contrast imagery, glassmorphism, & refined typography.
 - **Multi-Vendor Ecosystem:** Separate dashboards for buyers and vendors with streamlined onboarding.
 - **Smart Product Filtering:** Advanced faceted search by category, price range, and customer ratings.
 - **Effective Price Logic:** Seamlessly handles sale prices and base prices for perfect filtering and sorting.
