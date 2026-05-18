@@ -1,0 +1,51 @@
+# render.yaml
+# Render.com deployment configuration for Vaizai Marketplace
+# Deploy both server (Web Service) and client (Static Site) from one repo
+
+services:
+  # ── Backend API ─────────────────────────────────────────────────────────────
+  - type: web
+    name: vaizai-api
+    env: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false          # Set in Render dashboard
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false          # e.g. https://vaizai.onrender.com
+
+  # ── Frontend Static Site ─────────────────────────────────────────────────────
+  - type: web
+    name: vaizai-client
+    env: static
+    plan: free
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html   # SPA fallback for React Router
+    envVars:
+      - key: REACT_APP_API_URL
+        sync: false                # e.g. https://vaizai-api.onrender.com
+      - key: REACT_APP_STRIPE_PK
+        sync: false
